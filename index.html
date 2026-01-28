@@ -6,26 +6,21 @@
     <title>新莊隅 Hsin Corner | 您的都會綠洲</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
-        /* --- V2.0 新增：全域平滑捲動 --- */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* --- 變數設定 --- */
+        html { scroll-behavior: smooth; }
         :root {
             --primary-color: #2C3E50;
             --accent-color: #D35400;
+            --line-color: #06C755;
             --bg-light: #F9F9F9;
             --text-dark: #333;
             --text-light: #666;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Noto Sans TC', sans-serif; color: var(--text-dark); line-height: 1.6; }
+        body { font-family: 'Noto Sans TC', sans-serif; color: var(--text-dark); line-height: 1.6; position: relative;}
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
 
-        /* --- Header --- */
+        /* Header */
         header {
             display: flex; justify-content: space-between; align-items: center;
             padding: 20px 5%; background-color: #fff;
@@ -43,10 +38,10 @@
         .btn-book:hover { background-color: var(--accent-color); }
         @media (max-width: 768px) { nav ul { display: none; } }
 
-        /* --- Hero --- */
+        /* Hero */
         .hero {
             height: 80vh;
-            /* 換一張更像新莊都會感的圖片 */
+            /* 主視覺圖：維持原本的都會感 */
             background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
             background-size: cover; background-position: center;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -55,7 +50,7 @@
         .hero h1 { font-size: 3rem; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
         .hero p { font-size: 1.2rem; margin-bottom: 40px; max-width: 600px; }
 
-        /* --- Booking Bar --- */
+        /* Booking Bar */
         .booking-bar {
             background: #fff; padding: 20px; border-radius: 8px;
             display: flex; gap: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);
@@ -67,48 +62,73 @@
         .input-group input, .input-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
         .btn-search {
             background-color: var(--accent-color); color: #fff; border: none; padding: 0 30px;
-            border-radius: 4px; cursor: pointer; font-weight: bold; flex: 1; min-width: 120px;
-            transition: transform 0.2s;
+            border-radius: 4px; cursor: pointer; font-weight: bold; flex: 1; min-width: 120px; transition: 0.2s;
         }
         .btn-search:active { transform: scale(0.95); }
 
-        /* --- Features --- */
+        /* Features */
         .features { padding: 80px 5%; text-align: center; }
         .feature-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px; margin-top: 40px; }
         .feature-item { flex: 1; min-width: 250px; }
         .feature-icon { font-size: 2rem; margin-bottom: 15px; color: var(--primary-color); }
 
-        /* --- Rooms --- */
+        /* Rooms */
         .rooms { background-color: var(--bg-light); padding: 80px 5%; }
         .section-title { text-align: center; font-size: 2rem; margin-bottom: 50px; color: var(--primary-color); }
         .room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .room-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .room-card { 
+            background: #fff; border-radius: 8px; overflow: hidden; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s; cursor: pointer;
+        }
         .room-card:hover { transform: translateY(-5px); }
-        .room-img { width: 100%; height: 200px; object-fit: cover; background-color: #eee; }
-        .room-info { padding: 20px; }
+        .room-img { width: 100%; height: 200px; object-fit: cover; background-color: #eee; pointer-events: none; }
+        .room-info { padding: 20px; pointer-events: none; }
         .room-price { color: var(--accent-color); font-weight: bold; font-size: 1.1rem; margin-top: 10px;}
+        .click-hint { font-size: 0.8rem; color: #999; margin-top: 10px; text-align: right; }
 
-        /* --- Location (V2.0 更新) --- */
+        /* Location */
         .location { padding: 80px 5%; display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch; }
         .location-text { flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center;}
-        
-        /* 地圖容器 RWD */
-        .map-container { 
-            flex: 1; 
-            min-width: 300px; 
-            min-height: 350px; 
-            background-color: #ddd; 
-            border-radius: 8px; 
-            overflow: hidden; 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
+        .map-container { flex: 1; min-width: 300px; min-height: 350px; background-color: #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
         .location-list li { margin-bottom: 15px; padding-left: 25px; position: relative; }
         .location-list li::before { content: "📍"; position: absolute; left: 0; }
         .location-desc { font-size: 0.9rem; color: #666; display: block; margin-top: 2px;}
 
-        /* --- Footer --- */
+        /* Footer */
         footer { background-color: var(--primary-color); color: #fff; padding: 40px 5%; text-align: center; }
+
+        /* LINE Float Btn */
+        .line-float {
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+            background-color: var(--line-color); border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3); display: flex; justify-content: center;
+            align-items: center; z-index: 2000; cursor: pointer; transition: transform 0.3s;
+        }
+        .line-float:hover { transform: scale(1.1); }
+        .line-icon { color: white; font-weight: bold; font-size: 14px; }
+
+        /* Modal */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.7); z-index: 3000;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-content {
+            background-color: #fff; width: 100%; max-width: 600px; border-radius: 10px;
+            position: relative; animation: fadeIn 0.3s; overflow: hidden; max-height: 90vh; overflow-y: auto;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .close-btn {
+            position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: #fff; z-index: 10;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        .modal-img { width: 100%; height: 250px; object-fit: cover; }
+        .modal-body { padding: 30px; }
+        .modal-title { font-size: 1.8rem; margin-bottom: 10px; color: var(--primary-color); }
+        .modal-desc { margin-bottom: 20px; color: #555; }
+        .modal-features { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+        .tag { background: #eee; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem; color: #555; }
+        .modal-price { font-size: 1.5rem; color: var(--accent-color); font-weight: bold; text-align: right; }
     </style>
 </head>
 <body>
@@ -173,28 +193,31 @@
     <section class="rooms" id="rooms">
         <h2 class="section-title">精選房型</h2>
         <div class="room-grid">
-            <div class="room-card">
-                <img src="https://placehold.co/600x400/8D6E63/FFF?text=Deluxe+Double" alt="豪華雙人房" class="room-img">
+            <div class="room-card" onclick="openModal('double')">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=600&h=400&q=80" alt="豪華雙人房" class="room-img">
                 <div class="room-info">
                     <h3>都會景觀雙人房</h3>
                     <p>適合商務出差或情侶，配備高速 Wi-Fi 與人體工學椅。</p>
                     <div class="room-price">NT$ 2,200 起 / 晚</div>
+                    <div class="click-hint">查看詳情 →</div>
                 </div>
             </div>
-            <div class="room-card">
-                <img src="https://placehold.co/600x400/5D4037/FFF?text=Family+Room" alt="溫馨家庭房" class="room-img">
+            <div class="room-card" onclick="openModal('family')">
+                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&h=400&q=80" alt="溫馨家庭房" class="room-img">
                 <div class="room-info">
                     <h3>溫馨四人家庭房</h3>
                     <p>兩大床配置，包含兒童備品，適合親子同遊。</p>
                     <div class="room-price">NT$ 3,800 起 / 晚</div>
+                    <div class="click-hint">查看詳情 →</div>
                 </div>
             </div>
-            <div class="room-card">
-                <img src="https://placehold.co/600x400/3E2723/FFF?text=Standard+Twin" alt="標準雙床房" class="room-img">
+            <div class="room-card" onclick="openModal('twin')">
+                <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=600&h=400&q=80" alt="標準雙床房" class="room-img">
                 <div class="room-info">
                     <h3>標準雙床房</h3>
                     <p>經濟實惠的選擇，每床皆有獨立閱讀燈。</p>
                     <div class="room-price">NT$ 1,800 起 / 晚</div>
+                    <div class="click-hint">查看詳情 →</div>
                 </div>
             </div>
         </div>
@@ -205,76 +228,117 @@
             <h2 style="margin-bottom: 20px; color: var(--primary-color);">在地嚮導</h2>
             <p style="margin-bottom: 30px;">我們位於新莊的黃金地段，無論是追星看球、購物血拼，還是品嚐廟街老店美食，都能輕鬆抵達。</p>
             <ul class="location-list">
-                <li>
-                    <strong>新莊棒球場 (步行 8 分鐘)</strong>
-                    <span class="location-desc">中華職棒富邦悍將主場，體驗熱血賽事的最佳住宿點。</span>
-                </li>
-                <li>
-                    <strong>捷運新莊站 (步行 5 分鐘)</strong>
-                    <span class="location-desc">中和新蘆線，20 分鐘直達台北市中心 (東門/忠孝新生)。</span>
-                </li>
-                <li>
-                    <strong>宏匯廣場 Honhui Plaza (車程 10 分鐘)</strong>
-                    <span class="location-desc">新北最大百貨，擁有 Zepp New Taipei 展演廳與多元美食。</span>
-                </li>
-                <li>
-                    <strong>新莊廟街夜市 (步行 10 分鐘)</strong>
-                    <span class="location-desc">推薦品嚐老牌潤餅捲、鹹光餅，感受百年老街風華。</span>
-                </li>
+                <li><strong>新莊棒球場 (步行 8 分鐘)</strong><span class="location-desc">中華職棒富邦悍將主場，體驗熱血賽事的最佳住宿點。</span></li>
+                <li><strong>捷運新莊站 (步行 5 分鐘)</strong><span class="location-desc">中和新蘆線，20 分鐘直達台北市中心。</span></li>
+                <li><strong>宏匯廣場 Honhui Plaza (車程 10 分鐘)</strong><span class="location-desc">新北最大百貨，擁有 Zepp New Taipei 展演廳。</span></li>
+                <li><strong>新莊廟街夜市 (步行 10 分鐘)</strong><span class="location-desc">推薦品嚐老牌潤餅捲、鹹光餅。</span></li>
             </ul>
         </div>
         <div class="map-container">
-            <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.002773295289!2d121.44621831537877!3d25.03396884444555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a87c12345678%3A0x1234567890abcdef!2z5paw5YyX5biC5paw6I2K5qOSE55CD5aC0!5e0!3m2!1szh-TW!2stw!4v1620000000000!5m2!1szh-TW!2stw" 
-                width="100%" 
-                height="100%" 
-                style="border:0;" 
-                allowfullscreen="" 
-                loading="lazy">
-            </iframe>
+             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.002773295289!2d121.44621831537877!3d25.03396884444555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a87c12345678%3A0x1234567890abcdef!2z5paw5YyX5biC5paw6I2K5qOSE55CD5aC0!5e0!3m2!1szh-TW!2stw!4v1620000000000!5m2!1szh-TW!2stw" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
         </div>
     </section>
 
     <footer id="about">
         <h3>新莊隅 Hsin Corner</h3>
-        <p>新北市新莊區中正路 xxx 號 (近捷運新莊站) | Tel: 02-2990-xxxx</p>
-        <p>合法民宿登記證編號：新北民宿xxx號</p>
-        <p>&copy; 2026 Hsin Corner B&B. All Rights Reserved.</p>
+        <p>新北市新莊區中正路 xxx 號 | Tel: 02-2990-xxxx</p>
+        <p>© 2026 Hsin Corner B&B. All Rights Reserved.</p>
     </footer>
 
+    <a href="https://line.me/ti/p/@yourID" target="_blank" class="line-float" title="聯絡客服">
+        <span class="line-icon">LINE</span>
+    </a>
+
+    <div id="roomModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModalDirect()">×</span>
+            <img id="modalImg" src="" alt="" class="modal-img">
+            <div class="modal-body">
+                <h3 id="modalTitle" class="modal-title"></h3>
+                <p id="modalDesc" class="modal-desc"></p>
+                <div id="modalTags" class="modal-features"></div>
+                <div id="modalPrice" class="modal-price"></div>
+                <button class="btn-book" style="width:100%; margin-top:15px;" onclick="scrollToBooking(); closeModalDirect();">預訂此房型</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // 功能 1: 點擊「立即訂房」按鈕，平滑捲動到搜尋列
-        function scrollToBooking() {
-            document.getElementById('booking-section').scrollIntoView({ 
-                behavior: 'smooth' 
+        // 房型資料庫 (圖片連結同步更新)
+        const roomData = {
+            'double': {
+                title: '都會景觀雙人房',
+                desc: '位於高樓層，擁有絕佳的新莊市區夜景。配備加大雙人床 (Queen Size)、50吋智慧電視、Nespress膠囊咖啡機。浴室採乾濕分離設計，附設免治馬桶。',
+                // 這裡的圖片連結也更新了，這樣點開彈窗才會是一樣的圖
+                img: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80',
+                price: 'NT$ 2,200 起',
+                tags: ['加大雙人床', '市景窗戶', '免費 WiFi', '膠囊咖啡', '免治馬桶']
+            },
+            'family': {
+                title: '溫馨四人家庭房',
+                desc: '寬敞的 12 坪空間，配置兩張標準雙人床。房內特別準備了兒童專用備品與防撞角設計，非常適合帶著小朋友的家庭入住。提供大浴缸，讓您在一天的旅程後放鬆身心。',
+                img: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80',
+                price: 'NT$ 3,800 起',
+                tags: ['兩大床', '浴缸', '兒童備品', '隔音氣密窗', '空氣清淨機']
+            },
+            'twin': {
+                title: '標準雙床房',
+                desc: '兩張單人床配置，適合朋友出遊不想搶棉被的您。簡約清爽的設計風格，每個床位皆有獨立的閱讀燈與 USB 充電座。',
+                img: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80',
+                price: 'NT$ 1,800 起',
+                tags: ['兩單床', '獨立閱讀燈', 'USB插座', '淋浴間']
+            }
+        };
+
+        function openModal(type) {
+            const data = roomData[type];
+            if (!data) return;
+            document.getElementById('modalImg').src = data.img;
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalDesc').innerText = data.desc;
+            document.getElementById('modalPrice').innerText = data.price;
+            const tagsContainer = document.getElementById('modalTags');
+            tagsContainer.innerHTML = '';
+            data.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'tag';
+                span.innerText = tag;
+                tagsContainer.appendChild(span);
             });
+            document.getElementById('roomModal').style.display = 'flex';
         }
 
-        // 功能 2: 點擊「搜尋房價」的簡單互動
+        function closeModal(event) {
+            if (event.target.id === 'roomModal') {
+                document.getElementById('roomModal').style.display = 'none';
+            }
+        }
+        
+        function closeModalDirect() {
+            document.getElementById('roomModal').style.display = 'none';
+        }
+
+        function scrollToBooking() {
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
         function searchRooms() {
             const checkin = document.getElementById('checkin').value;
             const checkout = document.getElementById('checkout').value;
-            
             if(!checkin || !checkout) {
-                alert("請選擇入住與退房日期，讓我們為您尋找最棒的房間！");
+                alert("請選擇入住與退房日期！");
                 return;
             }
-
-            // 這裡模擬正在搜尋的感覺
             const btn = document.querySelector('.btn-search');
             const originalText = btn.innerText;
-            
             btn.innerText = "搜尋中...";
             btn.style.backgroundColor = "#999";
-            
             setTimeout(() => {
-                alert(`查詢成功！\n\n入住：${checkin}\n退房：${checkout}\n\n目前還有空房，歡迎預訂！`);
+                alert(`查詢成功！目前有空房。`);
                 btn.innerText = originalText;
                 btn.style.backgroundColor = "";
-                // 實際開發時，這裡會跳轉到訂房系統頁面
             }, 1000);
         }
     </script>
-
 </body>
 </html>
